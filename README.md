@@ -1,37 +1,78 @@
-# PostgreSQL FDW for History Database
+# PostgreSQL Foreign Data Wrapper (postgres_fdw)
+
+## History (Log) Database Access
+
+---
 
 ## Overview
 
-This project demonstrates how to access a dedicated History (Log) Database using PostgreSQL Foreign Data Wrapper (postgres_fdw).
+This project demonstrates how to access a dedicated History (Log) database using PostgreSQL Foreign Data Wrapper (postgres_fdw).
 
-In many Hospital Information Systems (HIMS), audit and history tables are stored in a separate database.
+Many enterprise applications maintain history and audit information in a separate PostgreSQL database. PostgreSQL FDW allows applications to query those remote tables without duplicating data.
 
-Instead of copying the history data, PostgreSQL Foreign Data Wrapper allows the application to query it directly.
+This repository demonstrates a production-ready implementation.
 
 ---
 
 ## Architecture
 
-Application
-
-↓
-
-Main Database
-
-↓
-
-Foreign Table (FDW)
-
-↓
-
-History Database
+                 Application
+                      |
+                      |
+              Main PostgreSQL
+                      |
+                postgres_fdw
+                      |
+              History Database
+                      |
+     +-------------------------------+
+     | patient_history               |
+     | billing_history               |
+     | doctor_history                |
+     | audit_log                     |
+     +-------------------------------+
 
 ---
 
 ## Features
 
-- Access remote history tables
-- Query audit data
-- No data duplication
-- Real-time access
-- SQL Server Synonym replacement
+✔ PostgreSQL FDW Configuration
+
+✔ Foreign Server
+
+✔ User Mapping
+
+✔ Import Foreign Tables
+
+✔ Query Remote Tables
+
+✔ CRUD Operations
+
+✔ Monitoring
+
+✔ Troubleshooting
+
+✔ SQL Server Synonym Migration
+
+---
+
+## Technologies
+
+- PostgreSQL 16+
+- postgres_fdw
+- PL/pgSQL
+- SQL Server Migration
+
+---
+
+## Repository Structure
+
+docs/
+sql/
+images/
+
+---
+
+## Author
+
+Nagamuralikrishna Vejju
