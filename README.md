@@ -1,2 +1,37 @@
-# postgresql-fdw-history-database
-A production-ready PostgreSQL Foreign Data Wrapper (postgres_fdw) example demonstrating how to access a dedicated History (Log) database from another PostgreSQL database. Includes complete setup, foreign server configuration, user mapping, foreign table import, query examples, monitoring, troubleshooting, and SQL Server Synonym migration approach.
+# PostgreSQL FDW for History Database
+
+## Overview
+
+This project demonstrates how to access a dedicated History (Log) Database using PostgreSQL Foreign Data Wrapper (postgres_fdw).
+
+In many Hospital Information Systems (HIMS), audit and history tables are stored in a separate database.
+
+Instead of copying the history data, PostgreSQL Foreign Data Wrapper allows the application to query it directly.
+
+---
+
+## Architecture
+
+Application
+
+↓
+
+Main Database
+
+↓
+
+Foreign Table (FDW)
+
+↓
+
+History Database
+
+---
+
+## Features
+
+- Access remote history tables
+- Query audit data
+- No data duplication
+- Real-time access
+- SQL Server Synonym replacement
